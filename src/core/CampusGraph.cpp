@@ -1,4 +1,4 @@
-#include "CampusGraph.h"
+#include "core/CampusGraph.h"
 
 namespace swu {
 

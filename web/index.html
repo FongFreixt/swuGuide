@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>西南大学中心校区校园导游系统</title>
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- TODO: 填入你的高德 Web端(JS API) 安全密钥与 Key -->
+  <script>
+    window._AMapSecurityConfig = {
+      securityJsCode: "YOUR_AMAP_SECURITY_JS_CODE",
+    };
+  </script>
+  <script src="https://webapi.amap.com/maps?v=2.0&key=YOUR_AMAP_JS_API_KEY"></script>
+</head>
+<body>
+  <div class="app-layout">
+    <aside class="sidebar">
+      <h1>西南大学校园导游</h1>
+      <!-- TODO: 景点搜索框、校门口问路、任意两点问路、景点/道路增删改表单、结果展示面板 -->
+      <section id="search-panel"></section>
+      <section id="route-panel"></section>
+      <section id="manage-panel"></section>
+    </aside>
+
+    <main id="map-container"></main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

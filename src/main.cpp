@@ -1,6 +1,6 @@
-#include "CampusGraph.h"
-#include "FileStorage.h"
-#include "MenuUI.h"
+#include "core/CampusGraph.h"
+#include "core/FileStorage.h"
+#include "server/HttpServer.h"
 
 #include <iostream>
 #include <string>
@@ -15,11 +15,15 @@ int main() {
     SetConsoleCP(65001);
 #endif
 
+    const std::string dataPath = "data/campus_data.txt";
     swu::CampusGraph graph;
     std::string errMsg;
-    swu::FileStorage::loadFromFile("data/campus_data.txt", graph, errMsg);
 
-    swu::MenuUI ui(graph, "data/campus_data.txt");
-    ui.run();
+    if (!swu::FileStorage::loadFromFile(dataPath, graph, errMsg)) {
+        std::cout << "[提示] " << errMsg << "\n";
+    }
+
+    swu::HttpServer server(graph, dataPath, "web");
+    server.start("127.0.0.1", 8080);
     return 0;
 }
